@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { analyzeMessage } from './services/geminiService';
-import { AnalysisResult, AnalysisStatus, UserReport } from './types';
-import AnalysisCard from './components/AnalysisCard';
+import { analyzeMessage } from './services/geminiService.ts';
+import { AnalysisResult, AnalysisStatus, UserReport } from './types.ts';
+import AnalysisCard from './components/AnalysisCard.tsx';
 
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');

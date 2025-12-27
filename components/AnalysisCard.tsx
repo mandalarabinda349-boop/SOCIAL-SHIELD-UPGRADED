@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { AnalysisResult, AnalysisStatus, UserReport } from '../types';
+import { AnalysisResult, AnalysisStatus, UserReport } from '../types.ts';
 
 interface AnalysisCardProps {
   result: AnalysisResult;

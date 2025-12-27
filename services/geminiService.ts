@@ -1,6 +1,6 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
-import { AnalysisResult, AnalysisStatus } from "../types";
+import { AnalysisResult, AnalysisStatus } from "../types.ts";
 
 export const analyzeMessage = async (text: string): Promise<AnalysisResult> => {
   // Always create a new instance right before the call to ensure the latest API key is used
@@ -28,12 +28,10 @@ export const analyzeMessage = async (text: string): Promise<AnalysisResult> => {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      // Using the more robust content structure
       contents: [{ role: 'user', parts: [{ text }] }],
       config: {
         systemInstruction,
         responseMimeType: "application/json",
-        // Disable thinking to reduce latency and avoid potential token budget issues for classification
         thinkingConfig: { thinkingBudget: 0 },
         responseSchema: {
           type: Type.OBJECT,
@@ -86,7 +84,6 @@ export const analyzeMessage = async (text: string): Promise<AnalysisResult> => {
   } catch (error: any) {
     console.error("Gemini Analysis Detailed Error:", error);
     
-    // Provide a more helpful error message if we can detect the type of failure
     if (error.message?.includes("API_KEY")) {
       throw new Error("Invalid or missing API key. Please check your configuration.");
     } else if (error.message?.includes("fetch")) {
